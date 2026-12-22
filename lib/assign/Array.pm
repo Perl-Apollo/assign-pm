@@ -48,7 +48,9 @@ sub parse_elem {
                 return 1;
             }
         }
-        if ($type eq 'PPI::Token::Magic') {
+        # Accept _ as a Word as well as Magic, because PPI reads a lone _
+        # as a Word since Perl-Critic/PPI#492, as perl does.
+        if ($type eq 'PPI::Token::Magic' or $type eq 'PPI::Token::Word') {
             my $str = $tok->content;
             if ($str eq '_') {
                 push @$elems, assign::skip->new;
